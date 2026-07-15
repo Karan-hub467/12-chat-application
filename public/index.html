@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatApp - Real-time Messaging</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="authModalTitle">Login</h2>
+                <button class="close-btn" id="closeAuthModal">&times;</button>
+            </div>
+            <form id="authForm">
+                <div class="form-group" id="usernameGroup" style="display: none;">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="authSubmitBtn">Login</button>
+                <p class="auth-toggle">
+                    <span id="authToggleText">Don't have an account?</span>
+                    <button type="button" id="authToggleBtn">Register</button>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Group Chat Modal -->
+    <div class="modal-overlay" id="groupModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Create Group</h2>
+                <button class="close-btn" id="closeGroupModal">&times;</button>
+            </div>
+            <form id="groupForm">
+                <div class="form-group">
+                    <label for="groupName">Group Name</label>
+                    <input type="text" id="groupName" required>
+                </div>
+                <div class="form-group">
+                    <label>Select Members</label>
+                    <div id="usersList" class="users-checkbox"></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Create Group</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app" id="app" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-comments"></i> ChatApp</h2>
+                <button class="btn btn-icon" id="createGroupBtn">
+                    <i class="fas fa-users"></i>
+                </button>
+            </div>
+            
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchRooms" placeholder="Search chats...">
+            </div>
+
+            <div class="rooms-list" id="roomsList">
+                <!-- Rooms will be loaded here -->
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <img id="userAvatar" src="" alt="Avatar">
+                    <span id="userName"></span>
+                </div>
+                <button class="btn btn-icon" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Chat Area -->
+        <main class="chat-area">
+            <div class="chat-header" id="chatHeader">
+                <div class="chat-user">
+                    <img id="chatAvatar" src="" alt="Avatar">
+                    <div>
+                        <h3 id="chatName">Select a chat</h3>
+                        <span id="chatStatus"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="messages-container" id="messagesContainer">
+                <div class="empty-state">
+                    <i class="fas fa-comments"></i>
+                    <p>Select a chat to start messaging</p>
+                </div>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="message-input" id="messageInput" style="display: none;">
+                <button class="btn btn-icon">
+                    <i class="fas fa-plus"></i>
+                </button>
+                <input type="text" id="messageText" placeholder="Type a message...">
+                <button class="btn btn-primary" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </main>
+
+        <!-- Users Panel -->
+        <aside class="users-panel" id="usersPanel">
+            <div class="panel-header">
+                <h3>Online Users</h3>
+                <button class="btn btn-icon" id="closePanel">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="users-list" id="onlineUsers">
+                <!-- Online users will be loaded here -->
+            </div>
+        </aside>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
